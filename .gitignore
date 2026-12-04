@@ -1,0 +1,9 @@
+*.FASL
+*.fasl
+*.lisp-temp
+*~
+*#
+.#*
+# Excluding sample files so that I don't accidentally breach copyright
+data/
+
