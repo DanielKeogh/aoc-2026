@@ -11,5 +11,6 @@
                (:file "day1")
                (:file "day2")
                (:file "day3")
-               (:file "day4"))
-  :depends-on (:arrow-macros :alexandria :str))
+               (:file "day4")
+               (:file "day5"))
+  :depends-on (:arrow-macros :alexandria :str :cl-speedy-queue))
