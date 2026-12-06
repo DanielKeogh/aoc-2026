@@ -2,7 +2,6 @@
 
 (in-package #:aoc-2026)
 
-
 (defun parse-cmd (str)
   (cond ((equal "oct" str) (lambda (x) (parse-integer (format nil "~O" x))))
         ((equal "bksp" str) (lambda (x) (floor x 10)))

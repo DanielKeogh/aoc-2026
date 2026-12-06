@@ -13,4 +13,4 @@
                (:file "day3")
                (:file "day4")
                (:file "day5"))
-  :depends-on (:arrow-macros :alexandria :str :cl-speedy-queue))
+  :depends-on (:arrow-macros :alexandria :str :cl-speedy-queue :com.danielkeogh.graph))
