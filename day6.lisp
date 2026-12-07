@@ -84,16 +84,17 @@
   (loop for row below (array-dimension arr 0) do
     (loop for col below (array-dimension arr 1) do
       (when (= num (aref arr row col))
-        (return-from find-coord (list (- 60 col) (+ 26 row)))))))
+ ;       (return-from find-coord (list (- 60 col) (+ 26 row)))
+        (return-from find-coord (list row col))
+        ))))
 
-(defun day6-part2 (stream)
-  (let* ((g (read-graph stream))
-         (corners (find-corners g))
+(defun graph->2darray (g)
+  (let* ((corners (find-corners g))
          (visited (make-hash-table))
          (corner (first corners))
          (dimensions (find-dimensions g corner))
          (arr (make-array (mapcar #'length dimensions))))
-
+    
     (loop for v in (first dimensions)
           for col from 0
           do (setf (aref arr 0 col) v
@@ -113,9 +114,33 @@
                (cell-v (car cells)))
           (setf (aref arr row col) cell-v
                 (gethash cell-v visited) cell-v))))
+    arr))
 
-    (list
-     (find-coord arr 1)
-     (find-coord arr 2)
-     (find-coord arr 3)
-     (find-coord arr 2026))))
+(defun transform-point (point a b c a* b* c*)
+  (labels ((x (p) (first p))
+           (y (p) (second p)))
+    (let* ((ux (- (x b) (x a)))
+           (uy (- (y b) (y a)))
+           (vx (- (x c) (x a)))
+           (vy (- (y c) (y a)))
+           (dx (- (x point) (x a)))
+           (dy (- (y point) (y a)))
+           (det (- (* ux vy) (* uy vx))))
+      (let ((u (/ (- (* dx vy) (* dy vx)) det))
+            (v (/ (- (* ux dy) (* uy dx)) det)))
+        (mapcar (lambda (a b c)
+                  (+ a
+                     (* u (- b a))
+                     (* v (- c a))))
+                a* b* c*)))))
+
+(defun day6-part2 (stream)
+  (let* ((g (read-graph stream))
+         (arr (graph->2darray g)))
+    (transform-point (find-coord arr 2026)
+                     (find-coord arr 1)
+                     (find-coord arr 2)
+                     (find-coord arr 3)
+                     '(47 30)
+                     '(29 59)
+                     '(56 35))))
